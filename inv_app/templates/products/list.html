@@ -1,0 +1,55 @@
+<!-- Extend layout -->
+{% extends 'products/layout.html' %}
+
+<!-- Amend Page Title -->
+{% block title %} Products List {% endblock %}
+
+<!-- Page content -->
+{% block content %}
+<h1 class="text-center">Products</h1>
+<table class="table table-bordered table-striped">
+	<thead class="thead-dark">
+		<tr>
+			<th>Product ID</th>
+			<th>Name</th>
+			<th>SKU</th>
+			<th>Price</th>
+			<th>Quantity</th>
+			<th>Supplier</th>
+			<th>Actions</th>
+		</tr>
+	</thead>
+	<tbody>
+		{% if products is not None %}
+		<!-- Loop through -->
+		{% for product in products %}
+		<tr>
+			<td>{{ product.product_id }}</td>
+			<td>{{ product.name }}</td>
+			<td>{{ product.sku }}</td>
+			<td>{{ product.price }}</td>
+			<td>{{ product.quantity }}</td>
+			<td>{{ product.supplier }}</td>
+			<td>
+				<a
+					href="{% url 'products_update' product.product_id %}"
+					class="btn btn-warning"
+					>Update</a
+				>
+				<a
+					href="{% url 'products_delete' product.product_id %}"
+					class="btn btn-danger"
+					>Delete</a
+				>
+			</td>
+		</tr>
+		{% endfor %}
+		<!-- No record -->
+		{% else %}
+		<tr>
+			<td colspan="7">No record/s found.</td>
+		</tr>
+		{% endif %}
+	</tbody>
+</table>
+{% endblock %}
